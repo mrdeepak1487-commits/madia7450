@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MADIA - Join Telegram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --cyan: #00d2ff;
+      --mint: #1de9b6;
+      --card-bg: #0a1529;
+    }
+
+    @keyframes springCardIn {
+      0% { opacity: 0; transform: perspective(1000px) translateY(38px) scale(.92) rotateX(6deg); }
+      65% { opacity: 1; transform: perspective(1000px) translateY(-4px) scale(1.01) rotateX(-1deg); }
+      100% { opacity: 1; transform: perspective(1000px) translateY(0) scale(1) rotateX(0deg); }
+    }
+    @keyframes spinConicBorder {
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    @keyframes avatarLevitate {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes radarSonar {
+      0% { transform: scale(.95); opacity: .72; }
+      100% { transform: scale(1.58); opacity: 0; }
+    }
+    @keyframes orbitSpin { to { transform: rotate(360deg); } }
+    @keyframes orbitSpinReverse { to { transform: rotate(-360deg); } }
+    @keyframes metallicTextSweep {
+      0% { background-position: -220% center; }
+      100% { background-position: 220% center; }
+    }
+    @keyframes itemSpringUp {
+      0% { opacity: 0; transform: translateY(18px) scale(.96); }
+      70% { opacity: 1; transform: translateY(-2px) scale(1.01); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes emojiFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-2px) scale(1.12); }
+    }
+    @keyframes gradientFlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @keyframes ctaShineSweep {
+      0% { transform: translateX(-160%) skewX(-24deg); }
+      42%, 100% { transform: translateX(280%) skewX(-24deg); }
+    }
+    @keyframes ctaOuterPulse {
+      0% { transform: scale(1); opacity: .55; }
+      100% { transform: scale(1.06, 1.26); opacity: 0; }
+    }
+    @keyframes clickRipple {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: .65; }
+      100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; }
+    }
+    @keyframes digitFlipPop {
+      0% { opacity: .35; transform: translateY(-7px) scale(1.32); color: #1de9b6; }
+      60% { opacity: 1; transform: translateY(1px) scale(.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); color: #00d2ff; }
+    }
+    @keyframes zeroCelebrate {
+      0%, 100% { transform: scale(1); text-shadow: 0 0 12px rgba(29,233,182,.5); }
+      50% { transform: scale(1.07); text-shadow: 0 0 24px rgba(0,210,255,.95); }
+    }
+
+    .card-wrapper {
+      animation: springCardIn .85s cubic-bezier(.22,1,.36,1) forwards;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .neon-border-shell {
+      position: relative;
+      border-radius: 28px;
+      padding: 1.5px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(2,8,23,.82), 0 0 42px rgba(0,210,255,.14);
+    }
+    .neon-border-spinner {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 170%; height: 170%;
+      background: conic-gradient(from 0deg, transparent 0deg, transparent 210deg, rgba(0,210,255,.75) 265deg, rgba(29,233,182,.95) 315deg, rgba(0,210,255,.2) 355deg, transparent 360deg);
+      animation: spinConicBorder 6s linear infinite;
+      pointer-events: none;
+    }
+    .card-surface {
+      position: relative;
+      border-radius: 26.5px;
+      background: radial-gradient(circle at 50% 0%, rgba(18,38,72,.94) 0%, #0a1529 58%, #071020 100%);
+      overflow: hidden;
+    }
+    .card-spotlight {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity .35s ease;
+      background: radial-gradient(320px circle at var(--spot-x,50%) var(--spot-y,25%), rgba(0,210,255,.13), rgba(29,233,182,.04) 45%, transparent 75%);
+    }
+    .neon-border-shell:hover .card-spotlight { opacity: 1; }
+    .avatar-float-group { animation: avatarLevitate 4.2s ease-in-out infinite; }
+    .radar-ring-1 { animation: radarSonar 2.8s cubic-bezier(.16,1,.3,1) infinite; }
+    .radar-ring-2 { animation: radarSonar 2.8s cubic-bezier(.16,1,.3,1) 1.4s infinite; }
+    .orbit-arc-outer { animation: orbitSpin 7s linear infinite; }
+    .orbit-arc-inner { animation: orbitSpinReverse 5s linear infinite; }
+    .shimmer-heading {
+      background: linear-gradient(110deg,#fff 28%,#a5f3fc 46%,#fff 52%,#6ee7b7 62%,#fff 76%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: metallicTextSweep 5.5s linear infinite;
+    }
+    .stagger-in { opacity: 0; animation: itemSpringUp .65s cubic-bezier(.22,1,.36,1) forwards; }
+    .stagger-1 { animation-delay: .16s; }
+    .stagger-2 { animation-delay: .24s; }
+    .stagger-3 { animation-delay: .32s; }
+    .stagger-4 { animation-delay: .39s; }
+    .stagger-5 { animation-delay: .46s; }
+    .stagger-6 { animation-delay: .53s; }
+    .stagger-7 { animation-delay: .60s; }
+    .stagger-8 { animation-delay: .68s; }
+    .feature-pill {
+      border: 1px solid transparent;
+      transition: transform .25s cubic-bezier(.22,1,.36,1), background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .feature-pill:hover {
+      transform: translateY(-2px) scale(1.025);
+      background-color: rgba(0,210,255,.08);
+      border-color: rgba(0,210,255,.26);
+      box-shadow: 0 6px 20px rgba(0,210,255,.12);
+    }
+    .feature-pill .emoji-badge { display:inline-block; animation: emojiFloat 3.4s ease-in-out infinite; }
+    .feature-pill:nth-child(2) .emoji-badge { animation-delay:.4s; }
+    .feature-pill:nth-child(3) .emoji-badge { animation-delay:.8s; }
+    .feature-pill:nth-child(4) .emoji-badge { animation-delay:1.2s; }
+    .cta-liquid {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(90deg,#00d2ff 0%,#20e3b2 50%,#00d2ff 100%);
+      background-size: 200% 200%;
+      animation: gradientFlow 4s ease infinite;
+      box-shadow: 0 10px 28px rgba(0,210,255,.32), inset 0 1px 1px rgba(255,255,255,.55);
+      transition: transform .24s cubic-bezier(.22,1,.36,1), box-shadow .24s ease;
+    }
+    .cta-liquid::before, .cta-liquid::after {
+      content:"";
+      position:absolute;
+      top:0; left:0;
+      height:100%;
+      background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.56),rgba(255,255,255,0));
+      pointer-events:none;
+      animation:ctaShineSweep 3.4s ease-in-out infinite;
+    }
+    .cta-liquid::before { width:45%; }
+    .cta-liquid::after { width:18%; animation-delay:.28s; background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.32),rgba(255,255,255,0)); }
+    .cta-outer-ring {
+      position:absolute; inset:0;
+      border-radius:9999px;
+      border:1.5px solid rgba(32,227,178,.65);
+      opacity:0; pointer-events:none;
+    }
+    .cta-btn-wrap:hover .cta-outer-ring { animation:ctaOuterPulse 1.25s cubic-bezier(.16,1,.3,1) infinite; }
+    .cta-liquid:hover {
+      transform:translateY(-2.5px) scale(1.02);
+      box-shadow:0 14px 36px rgba(32,227,178,.48),0 0 22px rgba(0,210,255,.42),inset 0 1px 1px rgba(255,255,255,.7);
+    }
+    .cta-liquid:active { transform:translateY(0) scale(.975); }
+    .ripple-circle {
+      position:absolute;
+      width:120px; height:120px;
+      border-radius:9999px;
+      background:rgba(255,255,255,.55);
+      pointer-events:none;
+      animation:clickRipple .65s cubic-bezier(.16,1,.3,1) forwards;
+    }
+    .digit-flip { display:inline-block; animation:digitFlipPop .38s cubic-bezier(.22,1,.36,1); }
+    .celebrate-zero { animation:zeroCelebrate .8s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        transition-duration:.01ms !important;
+      }
+      .stagger-in, .card-wrapper { opacity:1 !important; transform:none !important; }
+      .shimmer-heading { background:none !important; color:#fff !important; }
+    }
+  </style>
+</head>
+<body
+  class="relative min-h-screen w-full overflow-x-hidden flex items-center justify-center px-4 py-7 m-0 antialiased selection:bg-[#00d2ff] selection:text-[#04131c]"
+  style="font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:radial-gradient(circle at 50% 14%,#0d2b6b 0%,#081a42 52%,#061026 100%)"
+>
+  <canvas id="fintech-bg-canvas" class="pointer-events-none fixed inset-0 w-full h-full z-0" aria-hidden="true"></canvas>
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <div class="absolute -top-28 left-1/2 -translate-x-1/2 w-[440px] h-[440px] rounded-full opacity-30 blur-[100px]" style="background:radial-gradient(circle,#00d2ff 0%,transparent 70%)"></div>
+    <div class="absolute -bottom-32 left-1/2 -translate-x-1/2 w-[420px] h-[420px] rounded-full opacity-20 blur-[100px]" style="background:radial-gradient(circle,#1de9b6 0%,transparent 70%)"></div>
+  </div>
+
+  <div id="tilt-container" class="card-wrapper relative z-10 w-full max-w-[396px]">
+    <div id="neon-shell" class="neon-border-shell">
+      <div class="neon-border-spinner" aria-hidden="true"></div>
+      <main class="card-surface px-[26px] py-[36px] text-center">
+        <div id="card-spotlight" class="card-spotlight" aria-hidden="true"></div>
+
+        <div class="flex justify-center mb-5">
+          <div class="avatar-float-group relative w-[118px] h-[118px] flex items-center justify-center">
+            <span class="radar-ring-1 pointer-events-none absolute inset-0 rounded-full border border-[#00d2ff]/60" aria-hidden="true"></span>
+            <span class="radar-ring-2 pointer-events-none absolute inset-0 rounded-full border border-[#1de9b6]/50" aria-hidden="true"></span>
+            <svg class="orbit-arc-outer pointer-events-none absolute -inset-[7px] w-[132px] h-[132px]" viewBox="0 0 132 132" fill="none" aria-hidden="true">
+              <circle cx="66" cy="66" r="63" stroke="url(#avatarOrbitGrad)" stroke-width="1.75" stroke-linecap="round" stroke-dasharray="72 135 28 160"/>
+              <defs>
+                <linearGradient id="avatarOrbitGrad" x1="0" y1="0" x2="132" y2="132" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00d2ff"/>
+                  <stop offset="100%" stop-color="#1de9b6"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <svg class="orbit-arc-inner pointer-events-none absolute -inset-[3px] w-[124px] h-[124px] opacity-70" viewBox="0 0 124 124" fill="none" aria-hidden="true">
+              <circle cx="62" cy="62" r="60" stroke="#00d2ff" stroke-width="1" stroke-dasharray="3 9"/>
+            </svg>
+            <div class="relative w-[118px] h-[118px] rounded-full p-[3px] shadow-[0_0_26px_rgba(0,210,255,0.45)]" style="background:linear-gradient(135deg,#00d2ff 0%,#1de9b6 100%)">
+              <img id="profile-avatar" src="WhatsApp Image 2026-12-29 at 11.57.37 AM_2.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/236x236/0a1529/00d2ff?text=MADIA'" alt="MADIA" style="object-fit:cover;object-position:center 22%" class="w-full h-full object-cover object-[center_22%] rounded-full bg-[#0a1529]">
+            </div>
+          </div>
+        </div>
+
+        <h1 id="channel-title" class="stagger-in stagger-1 shimmer-heading uppercase font-extrabold text-[21px] tracking-[0.5px] leading-snug mb-6">MADIA</h1>
+
+        <div class="stagger-in stagger-2 cta-btn-wrap relative">
+          <span class="cta-outer-ring" aria-hidden="true"></span>
+          <a id="cta-btn-top" href="https://t.me/madiamusicartist" target="_blank" rel="noopener noreferrer" class="cta-liquid block w-full rounded-full py-[15px] px-[24px] text-[17px] font-bold text-[#04131c] tracking-[0.2px] cursor-pointer select-none">Join Telegram</a>
+        </div>
+
+        <ul class="my-6 flex flex-col items-center justify-center gap-[10px] text-[15px] font-medium text-[#e2e8f0]">
+          <li class="stagger-in stagger-3 feature-pill flex items-center justify-center gap-2 tracking-[0.2px] px-3.5 py-1.5 rounded-full">
+            <span aria-hidden="true" class="emoji-badge text-[16px] leading-none">📊</span><span>NIFTY &bull; BANKNIFTY &bull; SENSEX</span>
+          </li>
+          <li class="stagger-in stagger-4 feature-pill flex items-center justify-center gap-2 tracking-[0.2px] px-3.5 py-1.5 rounded-full">
+            <span aria-hidden="true" class="emoji-badge text-[16px] leading-none">✅</span><span>DAILY CALLS AVAILABLE</span>
+          </li>
+          <li class="stagger-in stagger-5 feature-pill flex items-center justify-center gap-2 tracking-[0.2px] px-3.5 py-1.5 rounded-full">
+            <span aria-hidden="true" class="emoji-badge text-[16px] leading-none">⭐</span><span>95% Accuracy</span>
+          </li>
+          <li class="stagger-in stagger-6 feature-pill flex items-center justify-center gap-2 tracking-[0.2px] px-3.5 py-1.5 rounded-full">
+            <span aria-hidden="true" class="emoji-badge text-[16px] leading-none">🎯</span><span>6+ Years Experience</span>
+          </li>
+        </ul>
+
+        <div class="stagger-in stagger-7 cta-btn-wrap relative">
+          <span class="cta-outer-ring" aria-hidden="true"></span>
+          <a id="cta-btn-bottom" href="https://t.me/madiamusicartist" target="_blank" rel="noopener noreferrer" class="cta-liquid block w-full rounded-full py-[15px] px-[24px] text-[17px] font-bold text-[#04131c] tracking-[0.2px] cursor-pointer select-none">Join Telegram</a>
+        </div>
+
+        <div class="stagger-in stagger-8 mt-6 mb-4 flex flex-col items-center justify-center">
+          <div class="flex items-center justify-center gap-2.5">
+            <div class="relative w-7 h-7 flex items-center justify-center" aria-hidden="true">
+              <svg class="w-7 h-7 -rotate-90" viewBox="0 0 32 32">
+                <circle cx="16" cy="16" r="13" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2.5"/>
+                <circle id="svg-countdown-ring" cx="16" cy="16" r="13" fill="none" stroke="url(#ringGrad)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="81.68" stroke-dashoffset="0" style="transition:stroke-dashoffset .95s linear"/>
+                <defs>
+                  <linearGradient id="ringGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#00d2ff"/>
+                    <stop offset="100%" stop-color="#1de9b6"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span class="absolute w-1.5 h-1.5 rounded-full bg-[#1de9b6] animate-ping"></span>
+            </div>
+            <p id="countdown-text" class="text-[16px] font-bold tracking-[0.2px] text-[#4b6a9b]" aria-live="polite">
+              Redirecting in <span id="timer-seconds" class="text-[#00d2ff]">11</span>s...
+            </p>
+          </div>
+          <div class="mt-2.5 h-[3.5px] w-44 rounded-full bg-white/[0.07] overflow-hidden">
+            <div id="countdown-progress" class="h-full w-full rounded-full transition-all duration-1000 ease-linear shadow-[0_0_10px_rgba(0,210,255,0.65)]" style="background:linear-gradient(90deg,#00d2ff 0%,#20e3b2 100%)"></div>
+          </div>
+        </div>
+
+        <footer class="stagger-in stagger-8 text-[#7b8ba1] text-[12px] leading-[1.45] font-normal px-2">
+          <p>Disclaimer: This is for educational purposes only.</p>
+          <p>We are not SEBI registered.</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      TELEGRAM_LINK: "https://t.me/madiamusicartist",
+      CHANNEL_NAME: "MADIA",
+      PROFILE_IMAGE_URL: "WhatsApp Image 2026-12-29 at 11.57.37 AM_2.jpeg",
+      COUNTDOWN_SECONDS: 11,
+      AUTO_REDIRECT: true
+    };
+
+    const title = document.getElementById("channel-title");
+    const avatar = document.getElementById("profile-avatar");
+    title.textContent = CONFIG.CHANNEL_NAME;
+    avatar.src = CONFIG.PROFILE_IMAGE_URL;
+    document.querySelectorAll("#cta-btn-top, #cta-btn-bottom").forEach(link => {
+      link.href = CONFIG.TELEGRAM_LINK;
+    });
+
+    const tiltContainer = document.getElementById("tilt-container");
+    const neonShell = document.getElementById("neon-shell");
+    const spotlight = document.getElementById("card-spotlight");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    neonShell.addEventListener("mousemove", event => {
+      const rect = neonShell.getBoundingClientRect();
+      spotlight.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
+      spotlight.style.setProperty("--spot-y", `${event.clientY - rect.top}px`);
+      if (!reducedMotion.matches) {
+        const x = (event.clientX - rect.left) / rect.width - .5;
+        const y = (event.clientY - rect.top) / rect.height - .5;
+        tiltContainer.style.transform = `perspective(1000px) rotateY(${x * 5}deg) rotateX(${y * -5}deg)`;
+      }
+    });
+    neonShell.addEventListener("mouseleave", () => {
+      tiltContainer.style.transform = "";
+    });
+
+    document.querySelectorAll(".cta-liquid").forEach(button => {
+      button.addEventListener("click", event => {
+        const rect = button.getBoundingClientRect();
+        const ripple = document.createElement("span");
+        ripple.className = "ripple-circle";
+        ripple.style.left = `${event.clientX - rect.left}px`;
+        ripple.style.top = `${event.clientY - rect.top}px`;
+        button.appendChild(ripple);
+        ripple.addEventListener("animationend", () => ripple.remove());
+      });
+    });
+
+    const timerSeconds = document.getElementById("timer-seconds");
+    const countdownProgress = document.getElementById("countdown-progress");
+    const countdownRing = document.getElementById("svg-countdown-ring");
+    const countdownText = document.getElementById("countdown-text");
+    const ringLength = 81.68;
+    let remaining = CONFIG.COUNTDOWN_SECONDS;
+
+    countdownProgress.style.width = "100%";
+    countdownRing.style.strokeDashoffset = "0";
+
+    const countdownTimer = window.setInterval(() => {
+      remaining -= 1;
+      timerSeconds.textContent = String(Math.max(remaining, 0));
+      timerSeconds.classList.remove("digit-flip");
+      void timerSeconds.offsetWidth;
+      timerSeconds.classList.add("digit-flip");
+
+      const progress = remaining / CONFIG.COUNTDOWN_SECONDS;
+      countdownProgress.style.width = `${Math.max(progress * 100, 0)}%`;
+      countdownRing.style.strokeDashoffset = String(ringLength * (1 - progress));
+
+      if (remaining <= 0) {
+        window.clearInterval(countdownTimer);
+        timerSeconds.classList.remove("text-[#00d2ff]");
+        timerSeconds.classList.add("text-[#1de9b6]", "celebrate-zero");
+        countdownText.innerHTML = "Opening Telegram...";
+        if (CONFIG.AUTO_REDIRECT) {
+          window.setTimeout(() => window.open(CONFIG.TELEGRAM_LINK, "_blank", "noopener,noreferrer"), 350);
+        }
+      }
+    }, 1000);
+
+    const canvas = document.getElementById("fintech-bg-canvas");
+    const context = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let particles = [];
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      particles = Array.from({ length: Math.min(34, Math.floor(width / 32)) }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 1.4 + .3,
+        speed: Math.random() * .12 + .04,
+        opacity: Math.random() * .28 + .08
+      }));
+    }
+
+    function drawBackground(time = 0) {
+      context.clearRect(0, 0, width, height);
+      for (const particle of particles) {
+        particle.y -= particle.speed;
+        if (particle.y < -4) {
+          particle.y = height + 4;
+          particle.x = Math.random() * width;
+        }
+        context.beginPath();
+        context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+        context.fillStyle = `rgba(0,210,255,${particle.opacity})`;
+        context.fill();
+      }
+
+      context.save();
+      context.globalAlpha = .10;
+      context.strokeStyle = "#20e3b2";
+      context.lineWidth = 1;
+      context.beginPath();
+      for (let x = 0; x <= width; x += 14) {
+        const y = height * .68 + Math.sin(x * .012 + time * .00035) * 18 + Math.sin(x * .027) * 5;
+        if (x === 0) context.moveTo(x, y);
+        else context.lineTo(x, y);
+      }
+      context.stroke();
+      context.restore();
+
+      if (!reducedMotion.matches) requestAnimationFrame(drawBackground);
+    }
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+    drawBackground();
+  </script>
+</body>
+</html>
